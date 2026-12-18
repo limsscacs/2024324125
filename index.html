@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李同学 · 个人网站｜大数据技术 / 视觉创作 / 毕业设计</title>
+<meta name="description" content="李同学的个人网站：自制音乐视频《圣诞结》、毕业设计「房雷达」项目介绍，以及一个可以随时提问的站内助手。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+/* ============================================================
+   0. 基础与变量
+   ============================================================ */
+:root{
+  --bg:#070a12;
+  --bg-soft:#0b1020;
+  --card:rgba(255,255,255,.035);
+  --card-hi:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09);
+  --line-hi:rgba(255,255,255,.16);
+  --text:#e9edf6;
+  --muted:#94a1ba;
+  --mint:#6ee7d5;
+  --peri:#8ba4ff;
+  --warm:#ffb86b;
+  --rose:#ff9db1;
+  --radius:20px;
+  --max:1180px;
+  --font:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(110,231,213,.28)}
+
+/* 背景光斑与网格 */
+.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-fx .grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 72%);
+}
+.bg-fx .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.bg-fx .o1{width:620px;height:620px;left:-160px;top:-220px;background:radial-gradient(circle,#2f4bd6,transparent 68%)}
+.bg-fx .o2{width:560px;height:560px;right:-140px;top:120px;background:radial-gradient(circle,#12796f,transparent 68%)}
+.bg-fx .o3{width:520px;height:520px;left:32%;top:62%;background:radial-gradient(circle,#4a2a6e,transparent 70%);opacity:.42}
+
+/* ============================================================
+   1. 顶栏
+   ============================================================ */
+header.nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(7,10,18,.72);border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:24px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}
+.logo .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(135deg,var(--mint),var(--peri));
+  box-shadow:0 0 14px rgba(110,231,213,.8);
+}
+.logo span.txt{font-size:15px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{
+  padding:8px 13px;border-radius:999px;font-size:14px;color:var(--muted);
+  transition:.25s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.on{color:#08111a;background:linear-gradient(135deg,var(--mint),#a9f3e8);font-weight:500}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--line-hi);color:var(--text);transition:.25s;cursor:pointer;background:transparent;
+  font-family:var(--font);
+}
+.nav-cta:hover{border-color:var(--mint);color:var(--mint)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ============================================================
+   2. 通用版式
+   ============================================================ */
+main{position:relative;z-index:1}
+section{padding:96px 22px;position:relative}
+.wrap{max-width:var(--max);margin:0 auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--mint),transparent)}
+h2.title{
+  font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);line-height:1.3;
+  margin:0 0 14px;font-weight:700;letter-spacing:.01em;
+}
+.lead{color:var(--muted);font-size:16px;max-width:680px;margin:0 0 44px}
+.lead b{color:var(--text);font-weight:500}
+
+/* 卡片 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;transition:.35s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line-hi);background:var(--card-hi);transform:translateY(-3px)}
+
+/* ============================================================
+   3. Hero
+   ============================================================ */
+.hero{padding:92px 22px 72px}
+.hero-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(38px,6vw,68px);line-height:1.12;margin:12px 0 18px;font-weight:700;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(115deg,var(--mint) 10%,var(--peri) 55%,var(--rose) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .role{color:var(--muted);font-size:15.5px;margin:0 0 26px;line-height:1.9}
+.tag-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:32px}
+.tag{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  color:var(--muted);background:rgba(255,255,255,.025);
+}
+.tag.hi{color:var(--mint);border-color:rgba(110,231,213,.35);background:rgba(110,231,213,.08)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;
+  font-size:14.5px;cursor:pointer;border:1px solid transparent;transition:.28s;font-family:var(--font);
+}
+.btn-main{background:linear-gradient(135deg,var(--mint),#b6f6ec);color:#06131a;font-weight:700}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(110,231,213,.6)}
+.btn-ghost{border-color:var(--line-hi);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
+
+/* hero 右侧：视频封面拼贴 */
+.hero-visual{position:relative}
+.hero-shot{
+  border-radius:22px;overflow:hidden;border:1px solid var(--line-hi);position:relative;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9);
+}
+.hero-shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hero-shot.small{
+  position:absolute;width:52%;right:-14px;bottom:-58px;border-radius:16px;
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.95);
+}
+.hero-badge{
+  position:absolute;left:-18px;top:26px;z-index:2;
+  background:rgba(9,14,24,.86);border:1px solid var(--line-hi);border-radius:14px;
+  padding:12px 15px;font-size:12.5px;color:var(--muted);backdrop-filter:blur(12px);
+}
+.hero-badge b{display:block;color:var(--mint);font-size:17px;font-weight:700;letter-spacing:.02em}
+@media(max-width:960px){
+  .hero-in{grid-template-columns:1fr;gap:64px}
+  .hero-shot.small{position:relative;right:auto;bottom:auto;width:100%;margin-top:14px}
+  .hero-badge{left:8px}
+}
+
+/* 数据条 */
+.stats{
+  max-width:var(--max);margin:80px auto 0;display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.02);
+}
+.stats div{padding:22px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:none}
+.stats b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:.01em}
+.stats span{font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:none}}
+
+/* ============================================================
+   4. 视频卡
+   ============================================================ */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:900px){.video-grid{grid-template-columns:1fr}}
+.vcard{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  transition:.35s;
+}
+.vcard:hover{border-color:var(--line-hi);transform:translateY(-4px);box-shadow:0 40px 70px -45px rgba(0,0,0,.9)}
+.vframe{position:relative;background:#05080f}
+.vframe video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#05080f}
+.vmeta{padding:22px 24px 26px}
+.vmeta .kicker{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.vmeta h3{font-family:var(--serif);font-size:22px;margin:8px 0 10px;font-weight:700}
+.vmeta p{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.vcard.music .chip{border-color:rgba(255,184,107,.28);color:#ffcf9a;background:rgba(255,184,107,.08)}
+.vcard.thesis .chip{border-color:rgba(139,164,255,.3);color:#b9c8ff;background:rgba(139,164,255,.08)}
+
+/* ============================================================
+   5. 毕设详情
+   ============================================================ */
+.quote{
+  font-family:var(--serif);font-size:clamp(19px,2.3vw,25px);line-height:1.7;
+  padding:28px 32px;border-left:2px solid var(--peri);background:rgba(139,164,255,.06);
+  border-radius:0 16px 16px 0;margin:0 0 48px;color:#dfe6ff;
+}
+.quote span{color:var(--muted);font-size:14px;display:block;margin-top:12px;font-family:var(--font)}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:60px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+.role-card h4{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
+.role-card h4 i{
+  width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-style:normal;background:rgba(139,164,255,.14);color:#b9c8ff;border:1px solid rgba(139,164,255,.28);
+}
+.role-card ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:2}
+.role-card ul li::marker{color:var(--peri)}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
+@media(max-width:820px){.shots{grid-template-columns:1fr}}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#05080f}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:.5s}
+.shot:hover img{transform:scale(1.03)}
+.shot figcaption{padding:13px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--text);font-weight:500}
+
+/* 推荐权重条 */
+.weight-box{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:56px}
+@media(max-width:860px){.weight-box{grid-template-columns:1fr}}
+.wrow{display:grid;grid-template-columns:62px 1fr 44px;align-items:center;gap:12px;margin-bottom:11px;font-size:13.5px}
+.wrow em{font-style:normal;color:var(--muted)}
+.wbar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.wbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--peri),var(--mint))}
+.wrow span{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.wrow.neg i{background:linear-gradient(90deg,#7a3a4a,#ff8095)}
+.wrow.neg span{color:var(--rose)}
+
+/* 技术栈 */
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{
+  font-size:13px;padding:8px 15px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:#c9d3e6;
+}
+.stack span.k{color:var(--mint);border-color:rgba(110,231,213,.3);background:rgba(110,231,213,.07)}
+
+/* 数据小卡 */
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+@media(max-width:760px){.mini-grid{grid-template-columns:repeat(2,1fr)}}
+.mini{padding:20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.mini b{display:block;font-family:var(--serif);font-size:23px;margin-bottom:4px}
+.mini span{font-size:12.5px;color:var(--muted)}
+
+/* ============================================================
+   6. 音乐视频幕后
+   ============================================================ */
+.mv-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+@media(max-width:900px){.mv-wrap{grid-template-columns:1fr}}
+.steps{counter-reset:s}
+.step{
+  display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.09);
+}
+.step:last-child{border-bottom:none}
+.step .n{
+  counter-increment:s;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:12.5px;color:var(--warm);border:1px solid rgba(255,184,107,.35);background:rgba(255,184,107,.08);
+}
+.step .n::before{content:"0" counter(s)}
+.step h5{margin:0 0 5px;font-size:15px;font-weight:500}
+.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.85}
+
+/* ============================================================
+   7. 助手区
+   ============================================================ */
+.bot-section{padding-bottom:120px}
+.bot-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+@media(max-width:900px){.bot-layout{grid-template-columns:1fr}}
+.bot-pitch p{color:var(--muted);font-size:15px;margin:0 0 22px}
+.bot-pitch ul{margin:0 0 26px;padding-left:18px;color:var(--muted);font-size:14px;line-height:2.1}
+.bot-pitch ul li::marker{color:var(--mint)}
+.q-list{display:grid;gap:10px}
+.q-btn{
+  text-align:left;padding:14px 18px;border-radius:13px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--text);font-size:14px;cursor:pointer;
+  transition:.25s;font-family:var(--font);display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.q-btn:hover{border-color:rgba(110,231,213,.45);background:rgba(110,231,213,.07);color:#d8fff8}
+.q-btn em{font-style:normal;color:var(--muted);font-size:17px}
+
+/* ============================================================
+   7.5 圣诞树彩蛋
+   ============================================================ */
+.tree-stage{
+  position:relative;border-radius:24px;overflow:hidden;background:#050308;
+  border:1px solid rgba(255,142,198,.26);
+  box-shadow:0 60px 110px -60px rgba(255,110,185,.55),0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.tree-stage iframe{display:block;width:100%;height:min(74vh,660px);border:0;background:#050308}
+@media(max-width:760px){.tree-stage iframe{height:min(80vh,560px)}}
+.tree-bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;color:var(--muted)}
+.tree-bar a{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;
+  border:1px solid rgba(255,142,198,.4);color:#ffc7e2;background:rgba(255,142,198,.08);transition:.25s;
+}
+.tree-bar a:hover{background:rgba(255,142,198,.16);border-color:rgba(255,142,198,.7)}
+.tree-tip{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tree-tip span{font-size:12.5px;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+
+/* ============================================================
+   8. 页脚
+   ============================================================ */
+footer{border-top:1px solid var(--line);padding:46px 22px;background:rgba(255,255,255,.015)}
+.foot{max-width:var(--max);margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.foot p{margin:0;font-size:13px;color:var(--muted)}
+.foot .links{display:flex;gap:8px;flex-wrap:wrap}
+.foot .links span{font-size:12.5px;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px}
+
+/* ============================================================
+   9. 聊天助手（浮动）
+   ============================================================ */
+.bot-fab{
+  position:fixed;right:22px;bottom:22px;z-index:80;display:flex;align-items:center;gap:10px;
+  padding:13px 19px;border-radius:999px;border:1px solid rgba(110,231,213,.4);
+  background:linear-gradient(135deg,rgba(12,32,36,.96),rgba(10,20,34,.96));
+  color:var(--text);font-size:14px;cursor:pointer;font-family:var(--font);
+  box-shadow:0 20px 45px -18px rgba(0,0,0,.95);backdrop-filter:blur(14px);transition:.3s;
+}
+.bot-fab:hover{transform:translateY(-2px);border-color:var(--mint)}
+.bot-fab .pulse{
+  width:8px;height:8px;border-radius:50%;background:var(--mint);
+  box-shadow:0 0 0 0 rgba(110,231,213,.7);animation:pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(110,231,213,.6)}
+  70%{box-shadow:0 0 0 12px rgba(110,231,213,0)}
+  100%{box-shadow:0 0 0 0 rgba(110,231,213,0)}
+}
+
+.bot-panel{
+  position:fixed;right:22px;bottom:86px;z-index:85;width:min(398px,calc(100vw - 32px));
+  height:min(600px,calc(100vh - 130px));
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--line-hi);border-radius:20px;
+  background:linear-gradient(180deg,#0c1220 0%,#080c16 100%);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95);
+  opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:.3s cubic-bezier(.2,.8,.2,1);
+}
+.bot-panel.open{opacity:1;transform:none;pointer-events:auto}
+.bot-head{
+  padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;
+  background:rgba(255,255,255,.025);
+}
+.avatar{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:700;
+  background:linear-gradient(135deg,rgba(110,231,213,.25),rgba(139,164,255,.25));
+  border:1px solid rgba(110,231,213,.35);color:#d6fff9;font-family:var(--serif);
+}
+.bot-head .who{flex:1;min-width:0}
+.bot-head .who b{display:block;font-size:14px;font-weight:500}
+.bot-head .who span{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.bot-head .who span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint)}
+.bot-close{
+  background:transparent;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;
+  padding:4px 6px;border-radius:8px;transition:.2s;font-family:var(--font);
+}
+.bot-close:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+.chat{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.chat::-webkit-scrollbar{width:6px}
+.chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.msg{max-width:86%;padding:11px 14px;border-radius:15px;font-size:13.8px;line-height:1.8;word-break:break-word;animation:pop .3s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.msg.bot{
+  align-self:flex-start;background:rgba(255,255,255,.055);border:1px solid var(--line);
+  border-bottom-left-radius:5px;color:#dfe6f3;
+}
+.msg.bot b{color:var(--mint);font-weight:500}
+.msg.me{
+  align-self:flex-end;background:linear-gradient(135deg,rgba(110,231,213,.2),rgba(139,164,255,.18));
+  border:1px solid rgba(110,231,213,.28);border-bottom-right-radius:5px;color:#eaf7ff;
+}
+.msg .go{
+  display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:12.5px;
+  color:var(--mint);border-bottom:1px dashed rgba(110,231,213,.5);cursor:pointer;
+}
+.typing{display:flex;gap:4px;align-items:center;padding:14px 16px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tp 1.3s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+.quick{display:flex;gap:7px;overflow-x:auto;padding:10px 14px 4px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{
+  flex:0 0 auto;font-size:12px;padding:7px 12px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+  transition:.22s;font-family:var(--font);white-space:nowrap;
+}
+.quick button:hover{color:var(--mint);border-color:rgba(110,231,213,.45)}
+.bot-input{display:flex;gap:9px;padding:12px 14px 15px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.bot-input input{
+  flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;color:var(--text);font-size:13.8px;outline:none;font-family:var(--font);transition:.22s;
+}
+.bot-input input:focus{border-color:rgba(110,231,213,.5);background:rgba(110,231,213,.05)}
+.bot-input input::placeholder{color:#63718c}
+.bot-input button{
+  width:42px;border-radius:12px;border:none;cursor:pointer;font-size:15px;
+  background:linear-gradient(135deg,var(--mint),#a9f3e8);color:#06131a;transition:.25s;
+}
+.bot-input button:hover{filter:brightness(1.08)}
+.bot-note{font-size:10.5px;color:#5b6980;text-align:center;padding:0 14px 10px;line-height:1.6}
+
+/* 滚动出现动画 */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="grid"></div>
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+</div>
+
+<!-- ============================ 顶栏 ============================ -->
+<header class="nav">
+  <div class="nav-in">
+    <div class="logo"><i class="dot"></i><span class="txt">李同学 / LI</span></div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="on">首页</a>
+      <a href="#works">作品视频</a>
+      <a href="#thesis">毕业设计</a>
+      <a href="#music">音乐视频</a>
+      <a href="#tree">圣诞树</a>
+      <a href="#assistant">站内助手</a>
+    </nav>
+    <button class="nav-cta" onclick="Bot.open()">💬 和助手聊聊</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ 首页 ============================ -->
+<section class="hero" id="home">
+  <div class="hero-in">
+    <div class="reveal">
+      <div class="eyebrow">大数据技术 · 2027 届 · 汕尾职业技术学院</div>
+      <h1>把代码写成作品，<br>把作品<em>做成视频</em>。</h1>
+      <p class="role">
+        我是李同学，在读大数据技术。方向是 Python Web 开发与数据分析，<br>
+        同时喜欢用镜头和剪辑表达——从像素动画 MV 到毕设项目介绍片，<br>
+        每个作品我都自己做完一整条链路。
+      </p>
+      <div class="tag-row">
+        <span class="tag hi">Flask / SQLite</span>
+        <span class="tag hi">Node.js / Express</span>
+        <span class="tag">微信小程序</span>
+        <span class="tag">ECharts 可视化</span>
+        <span class="tag">Premiere Pro / 剪映</span>
+      </div>
+      <div class="btns">
+        <a class="btn btn-main" href="#works">▶ 看我的视频</a>
+        <a class="btn btn-ghost" href="#thesis">毕业设计「房雷达」</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-badge"><b>2 支</b>原创视频作品</div>
+      <div class="hero-shot">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OFN2boxKNopRO8xa6YGc2lD1nyh" alt="像素风音乐视频《圣诞结》画面">
+      </div>
+      <div class="hero-shot small">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L5aKbQFajowBNQxeNXhciDVvnyg" alt="毕业设计「房雷达」三层架构画面">
+      </div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div><b>120s</b><span>音乐视频成片时长</span></div>
+    <div><b>7 张</b><span>毕设数据库表</span></div>
+    <div><b>3 类</b><span>系统角色闭环</span></div>
+    <div><b>1 个</b><span>会回答问题的站内助手</span></div>
+  </div>
+</section>
+
+<!-- ============================ 作品视频 ============================ -->
+<section id="works">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Works / 视频作品</div>
+      <h2 class="title">两支片子，两个完全不同的方向</h2>
+      <p class="lead">一支是<b>像素风的音乐视频</b>，一支是<b>毕业设计的 60 秒项目介绍片</b>。前者练画面节奏和情绪，后者练把技术讲清楚。</p>
+    </div>
+
+    <div class="video-grid">
+      <article class="vcard music reveal">
+        <div class="vframe">
+          <video controls preload="metadata" playsinline
+                 poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PiOlbEr3NoljWyx0LhucYTLbn3b"
+                 src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FuLrba4txoedgOx9faqcQeURnCc"></video>
+        </div>
+        <div class="vmeta">
+          <div class="kicker">Music Video</div>
+          <h3>《圣诞结》像素风 MV</h3>
+          <p>夜晚的城市、下着的雪、亮着的窗格和一盏路灯，全部用像素块重新搭一遍。歌词以字幕形式跟着旋律走，两分钟讲完一个人过节的心情。</p>
+          <div class="chips">
+            <span class="chip">2:00</span>
+            <span class="chip">1920×1080</span>
+            <span class="chip">30fps</span>
+            <span class="chip">像素动画</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="vcard thesis reveal">
+        <div class="vframe">
+          <video controls preload="metadata" playsinline
+                 poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F0PIbRaHgou1O5xB8RGc1DYGnrh"
+                 src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Taxcb9Oo5ocFy3xwPjIcUbmQnIf"></video>
+        </div>
+        <div class="vmeta">
+          <div class="kicker">Project Intro</div>
+          <h3>毕业设计「房雷达」介绍片</h3>
+          <p>60 秒把一个问题讲清楚：购房者为什么难选房，我的系统怎么解决。包含痛点拆解、三层架构、三类角色、推荐算法和房源状态机。</p>
+          <div class="chips">
+            <span class="chip">1:00</span>
+            <span class="chip">1920×1080</span>
+            <span class="chip">30fps</span>
+            <span class="chip">毕设答辩用</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 毕业设计 ============================ -->
+<section id="thesis">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Graduation Project / 毕业设计</div>
+      <h2 class="title">房雷达 · 一套让房源「可比」的系统</h2>
+      <p class="lead">微信小程序 + Node.js 后端 + MySQL 数据库。核心不是把房子挂上网，而是让<b>买、卖、审</b>三方在同一条数据链路上跑通。</p>
+    </div>
+
+    <blockquote class="quote reveal">
+      “同一套房子在多个平台口径不一，购房者要在几个 App 之间反复比对——我想做的是把房源标准化，再用行为数据帮他筛。”
+      <span>—— 项目要解决的问题</span>
+    </blockquote>
+
+    <div class="three">
+      <div class="card role-card reveal">
+        <h4><i>买</i>买家</h4>
+        <ul>
+          <li>条件搜索与多级筛选</li>
+          <li>地图找房、按片区浏览</li>
+          <li>收藏、预约看房</li>
+          <li>首页个性化推荐</li>
+        </ul>
+      </div>
+      <div class="card role-card reveal">
+        <h4><i>卖</i>卖家</h4>
+        <ul>
+          <li>发布房源、维护房源信息</li>
+          <li>管理本人房源列表</li>
+          <li>自主上下架</li>
+          <li>查看咨询与预约</li>
+        </ul>
+      </div>
+      <div class="card role-card reveal">
+        <h4><i>审</i>管理员</h4>
+        <ul>
+          <li>房源审核：通过 / 驳回并附原因</li>
+          <li>全站数据概览</li>
+          <li>注册用户管理</li>
+          <li>异常房源下架</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shots">
+      <figure class="shot reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FRjebGCy4oee9ixzLDccPGWdnTd" alt="购房者面对的三种痛点">
+        <figcaption><b>痛点拆解</b> · 房源分散、口径不一、比对成本高</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L5aKbQFajowBNQxeNXhciDVvnyg" alt="三层分层架构示意">
+        <figcaption><b>三层架构</b> · 小程序页面 / Express 服务 / MySQL 数据层</figcaption>
+      </figure>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:var(--serif);font-size:22px;margin:0 0 8px;font-weight:700">推荐不是拍脑袋：加权打分 + 时间衰减</h3>
+      <p style="color:var(--muted);font-size:14.5px;margin:0 0 30px;max-width:720px">
+        用户在系统里的每个动作都会被记行为日志，按不同权重累加成分数，再乘一个随时间衰减的系数——越久以前的行为影响越小，半衰期设 7 天。
+      </p>
+    </div>
+
+    <div class="weight-box">
+      <div class="reveal">
+        <div class="wrow"><em>浏览</em><div class="wbar"><i style="width:20%"></i></div><span>×1.0</span></div>
+        <div class="wrow"><em>搜索</em><div class="wbar"><i style="width:30%"></i></div><span>×1.5</span></div>
+        <div class="wrow"><em>筛选</em><div class="wbar"><i style="width:24%"></i></div><span>×1.2</span></div>
+        <div class="wrow"><em>咨询</em><div class="wbar"><i style="width:40%"></i></div><span>×2.0</span></div>
+        <div class="wrow"><em>预约</em><div class="wbar"><i style="width:60%"></i></div><span>×3.0</span></div>
+        <div class="wrow"><em>收藏</em><div class="wbar"><i style="width:80%"></i></div><span>×4.0</span></div>
+        <div class="wrow neg"><em>不感兴趣</em><div class="wbar"><i style="width:100%"></i></div><span>−6.0</span></div>
+      </div>
+      <figure class="shot reveal" style="margin:0">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Usi1bQ3CwoOBe0xw4WrcXJben1c" alt="行为驱动的个性化推荐权重">
+        <figcaption><b>行为权重</b> · 权重 × 时间衰减（半衰期 7 天）</figcaption>
+      </figure>
+    </div>
+
+    <div class="shots">
+      <figure class="shot reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CJx7bxNMqo3HkgxJ4hjcly8znUb" alt="房源状态机与数据概览">
+        <figcaption><b>状态机</b> · 待审核 → 在售 → 已下架，驳回可修改重交</figcaption>
+      </figure>
+      <div class="reveal">
+        <h4 style="margin:0 0 12px;font-size:15px;font-weight:500;color:var(--muted)">技术栈</h4>
+        <div class="stack">
+          <span class="k">微信小程序</span>
+          <span class="k">Node.js</span>
+          <span class="k">Express</span>
+          <span class="k">MySQL</span>
+          <span>RESTful 路由</span>
+          <span>JWT 鉴权</span>
+          <span>地图组件</span>
+          <span>行为日志表</span>
+          <span>推荐结果表</span>
+          <span>分组聚合</span>
+        </div>
+        <div class="mini-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="mini"><b>132 套</b><span>在线房源总量（演示数据）</span></div>
+          <div class="mini"><b>2 座</b><span>覆盖城市：深圳 · 汕尾</span></div>
+        </div>
+        <p style="font-size:12.5px;color:#6d7b93;margin:14px 0 0;line-height:1.8">
+          数据说明：以上为答辩演示库的统计口径，图表在后端分组聚合、前端只负责渲染。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 音乐视频 ============================ -->
+<section id="music">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Behind The Scenes / 幕后</div>
+      <h2 class="title">《圣诞结》是怎么做出来的</h2>
+      <p class="lead">没有实拍，全部是逐帧摆出来的像素场景。难度不在画面复杂，而在<b>两分钟里节奏不能塌</b>。</p>
+    </div>
+
+    <div class="mv-wrap">
+      <figure class="shot reveal" style="margin:0">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FOeqbUpTTofm4yx1GLrc9gYanef" alt="像素风街景，霓虹与飘雪">
+        <figcaption><b>「霓虹扫过喧哗的街」</b> · 街景全景、路灯与雪粒子</figcaption>
+      </figure>
+
+      <div class="steps reveal">
+        <div class="step">
+          <div class="n"></div>
+          <div>
+            <h5>先定分镜和情绪线</h5>
+            <p>把两分钟拆成主歌、副歌、尾奏三段，每段配一种镜头情绪：街景全景 → 人物中景 → 空镜收尾。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n"></div>
+          <div>
+            <h5>像素场景搭建</h5>
+            <p>楼群、路边摊、圣诞树、长椅都用最小色块拼，统一深蓝夜色 + 暖黄灯光的配色，保证一帧就能看出季节。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n"></div>
+          <div>
+            <h5>动画、字幕与雪粒子</h5>
+            <p>人物只做位移和呼吸感的微动，重点留给飘雪和字幕。歌词按拍点出现，字号和位置固定，不抢画面。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n"></div>
+          <div>
+            <h5>剪辑与输出</h5>
+            <p>在剪辑软件里对齐音轨、压节奏，最后导出 1080p / 30fps，兼顾画质和文件体积。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 圣诞树彩蛋 ============================ -->
+<section id="tree">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Easter Egg / 圣诞彩蛋</div>
+      <h2 class="title">《圣诞结》放完，这里还有一棵树</h2>
+      <p class="lead">
+        视频里是我手画的像素夜景，这一棵交给代码：三千多颗粒子拼成的树，彩灯、飘雪和代码浮层全是实时算出来的。
+        <b>点画面中间那句「点击开启声画演出」才开始</b>，声音要你亲手触发。
+      </p>
+    </div>
+
+    <div class="tree-stage reveal">
+      <iframe src="christmas-tree.html"
+              title="圣诞星辰 · 3D 粒子圣诞树"
+              loading="lazy"
+              allow="autoplay; fullscreen"></iframe>
+    </div>
+
+    <div class="tree-bar reveal">
+      <span>实时渲染，显卡弱的机器可能略卡；手机上把画面点开、横过来更完整。</span>
+      <a href="christmas-tree.html" target="_blank" rel="noopener">↗ 全屏打开这棵树</a>
+    </div>
+
+    <div class="tree-tip reveal">
+      <span>🎄 两套配色：粉色浪漫 / 极光冰雪</span>
+      <span>✍️ 可改收件人、祝福语</span>
+      <span>🎵 能上传自己的配乐</span>
+      <span>📷 纯净录屏模式</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 站内助手 ============================ -->
+<section id="assistant" class="bot-section">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Site Assistant / 站内助手</div>
+      <h2 class="title">不想往下翻？直接问它</h2>
+      <p class="lead">右下角的小助手存了这个站点的全部内容：两个作品、毕设的技术细节、我的技术栈。点问题或直接打字都行，<b>它是前端本地运行的，打开即用、不用等接口</b>。</p>
+    </div>
+
+    <div class="bot-layout">
+      <div class="bot-pitch reveal">
+        <p>它能回答的问题大致是这几类：</p>
+        <ul>
+          <li>这两个视频分别是什么、多长、怎么做的</li>
+          <li>毕设「房雷达」解决什么问题、用了什么技术</li>
+          <li>推荐算法怎么算分、房源状态怎么流转</li>
+          <li>我会哪些语言和工具、做过哪些项目</li>
+        </ul>
+        <button class="btn btn-main" onclick="Bot.open()">💬 打开站内助手</button>
+      </div>
+
+      <div class="reveal">
+        <div class="q-list">
+          <button class="q-btn" onclick="Bot.ask('房雷达是什么')"><span>房雷达是什么？能解决什么问题</span><em>›</em></button>
+          <button class="q-btn" onclick="Bot.ask('推荐算法怎么算')"><span>推荐算法是怎么打分的</span><em>›</em></button>
+          <button class="q-btn" onclick="Bot.ask('音乐视频')"><span>《圣诞结》这个 MV 怎么做的</span><em>›</em></button>
+          <button class="q-btn" onclick="Bot.ask('技术栈')"><span>你会哪些技术栈</span><em>›</em></button>
+          <button class="q-btn" onclick="Bot.ask('网站怎么做的')"><span>这个网站本身是怎么搭的</span><em>›</em></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <p>© 2026 李同学 · 大数据技术 · 汕尾职业技术学院</p>
+    <div class="links">
+      <span>页面与助手均为前端实现</span>
+      <span>视频为我本人作品</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ 助手：按钮 + 面板 ============================ -->
+<button class="bot-fab" id="botFab" onclick="Bot.toggle()"><i class="pulse"></i><span>站内助手</span></button>
+
+<div class="bot-panel" id="botPanel" role="dialog" aria-label="站内助手">
+  <div class="bot-head">
+    <div class="avatar">李</div>
+    <div class="who">
+      <b>小李的站内助手</b>
+      <span>在线 · 内容全部来自本站</span>
+    </div>
+    <button class="bot-close" onclick="Bot.close()" aria-label="收起">×</button>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="quick" id="quick"></div>
+  <div class="bot-input">
+    <input id="botInput" type="text" placeholder="问点什么，比如「毕设难点」" autocomplete="off" maxlength="80">
+    <button onclick="Bot.send()" aria-label="发送">↑</button>
+  </div>
+  <div class="bot-note">本地知识库应答 · 不联网、不记录你的输入</div>
+</div>
+
+<script>
+/* ============================================================
+   站内助手
+   - 纯前端：关键词打分检索 + 多轮话题延续
+   - 想接真模型时：给 window.SITE_CHAT_API 赋值一个后端地址即可
+   ============================================================ */
+const Bot = (() => {
+  /* ---------- 知识库：每条 = 一组触发词 + 一段回答 ---------- */
+  const KB = [
+    {
+      id: 'who',
+      tags: ['你是谁','介绍','自我介绍','谁','关于','你好','hi','hello','在吗','李同学','本人'],
+      a: '我是这个站点的站内助手，替李同学回答问题 🙂<br>他是在读<b>大数据技术</b>专业的学生（汕尾职业技术学院，2027 届），方向是 Python Web 开发、数据分析，外加视频剪辑。这个站点放了他两支原创视频和一个毕业设计。',
+      chips: ['你都会什么','毕设是什么','音乐视频']
+    },
+    {
+      id: 'skills',
+      tags: ['技术栈','会什么','技能','语言','工具','框架','栈','能力','擅长'],
+      a: '后端与数据这块：<b>Python / Flask / SQLite / MySQL</b>，还写过 <b>Node.js + Express</b> 的 RESTful 服务；前端会 <b>Jinja2 模板、原生 JavaScript、ECharts 可视化</b>，小程序端用微信原生框架。<br>创作这块：<b>Premiere Pro、剪映、FFmpeg</b>，从分镜、动画到配乐和导出都能独立做完。',
+      chips: ['做过哪些项目','毕设用了什么技术']
+    },
+    {
+      id: 'works',
+      tags: ['作品','视频','两个','片子','mv','短片','看什么'],
+      a: '目前站内有两支：<br>① <b>《圣诞结》像素风 MV</b>，2 分钟，全像素场景 + 歌词字幕；<br>② <b>「房雷达」介绍片</b>，60 秒，讲毕业设计的痛点、架构和算法。<br>两支都在「作品视频」那一栏，点开就能直接播。',
+      chips: ['音乐视频怎么做的','房雷达是什么'],
+      go: { label: '跳到作品视频', href: '#works' }
+    },
+    {
+      id: 'music',
+      tags: ['音乐视频','圣诞结','mv','像素','动画','歌','音乐','剪辑','圣诞'],
+      a: '《圣诞结》是一支<b>像素风动画 MV</b>，1920×1080、30fps、整 2 分钟。<br>流程是：先按主歌/副歌/尾奏拆分镜 → 用色块搭夜景城市（楼群、路边摊、圣诞树、路灯）→ 做人物位移和飘雪粒子 → 歌词按拍点上字幕 → 最后进剪辑软件对音轨、压节奏、导出。',
+      chips: ['为什么选像素风','毕设是什么'],
+      go: { label: '去看这支 MV', href: '#music' }
+    },
+    {
+      id: 'pixel',
+      tags: ['为什么像素','像素风','风格','美术','画面'],
+      a: '因为像素风对<b>光影和构图</b>的要求更纯粹：没有材质贴图可以救场，只能靠色块大小、亮部位置和留白撑住气氛。而且它和「一个人在夜里过节」这种情绪很搭——冷蓝的楼、暖黄的窗、一个人站在雪里，信息量小但情绪足。',
+      chips: ['音乐视频怎么做的','剪辑用了什么工具']
+    },
+    {
+      id: 'thesis',
+      tags: ['毕设','毕业设计','房雷达','项目','做的什么','论文','答辩','系统','买房','购房','看房','租房'],
+      a: '<b>房雷达</b>是一个房源信息平台：微信小程序 + Node.js/Express 后端 + MySQL。<br>它想解决三件事：房源分散在各平台、同一套房口径不统一、购房者要在多个 App 之间反复比对。<br>系统里跑三<b>类角色</b>：买家（搜索、地图找房、收藏、预约）、卖家（发布、管理、上下架）、管理员（审核通过/驳回、全站概览、用户管理）。',
+      chips: ['用了什么技术','推荐算法怎么算','毕设最难的地方'],
+      go: { label: '看毕设详情', href: '#thesis' }
+    },
+    {
+      id: 'arch',
+      tags: ['架构','技术','用了什么技术','分层','数据库表','mysql','express','小程序','后端'],
+      a: '三层分层：<br>· <b>应用层</b>：小程序页面（找房、地图、详情、推荐、个人中心、管理台）<br>· <b>服务层</b>：Express 的 RESTful 路由（房源、用户、行为、预约、发布、推荐、管理）<br>· <b>数据层</b>：MySQL 六张核心表——houses、users、behavior_log、listings、bookings、recommend_result。<br>行为日志单独存，是为了让推荐和业务解耦：推荐只读日志算分，不拖慢主流程。',
+      chips: ['推荐算法怎么算','房源状态怎么变'],
+      go: { label: '看架构图', href: '#thesis' }
+    },
+    {
+      id: 'rec',
+      tags: ['推荐','算法','打分','权重','个性化','怎么算','排序'],
+      a: '推荐用的是<b>加权打分 + 时间衰减</b>，不依赖协同过滤，逻辑可解释：<br>浏览 ×1.0、搜索 ×1.5、筛选 ×1.2、咨询 ×2.0、预约 ×3.0、收藏 ×4.0，明确「不感兴趣」是 −6.0 的重罚。<br>把动作分数累加后，再乘一个随时间衰减的系数（<b>半衰期 7 天</b>）——越久以前的行为越不算数。算完写进 recommend_result 表，首页直接读结果。',
+      chips: ['为什么不直接用协同过滤','房源状态怎么变'],
+      go: { label: '看权重图', href: '#thesis' }
+    },
+    {
+      id: 'rec2',
+      tags: ['协同过滤','cf','为什么不用'],
+      a: '数据量不够。协同过滤要靠「很多用户的相似行为」才准，我这个库只有一百多套房源、用户更少，矩阵非常稀疏，算出来的相似度基本是噪声。加权打分至少每一步都能解释给老师听，也不怕冷启动——新用户第一次的浏览就能立刻产生推荐。',
+      chips: ['推荐算法怎么算','毕设最难的地方']
+    },
+    {
+      id: 'state',
+      tags: ['状态','状态机','流转','审核','驳回','上下架'],
+      a: '房源是一台<b>状态机</b>：卖家提交 → <b>待审核</b> → 管理员通过进入<b>在售</b>（全站可见）；驳回则进<b>已驳回</b>并附原因，卖家改完可以重新提交；在售的房源卖出去或撤回就变<b>已下架</b>，卖家也能重新上架。<br>关键是状态只能按这几条边跳，不能随便改——所以审核、下架、重交三个入口各自校验当前状态。',
+      chips: ['毕设用了什么技术','数据有多少']
+    },
+    {
+      id: 'data',
+      tags: ['数据','多少','房源量','统计','城市'],
+      a: '演示库里在线房源 <b>132 套</b>，覆盖<b>深圳和汕尾</b>两座城市。片区排行里南山最多（34 套），后面是龙岗 30、福田 28、宝安 22、汕尾城区 18；价格带上 200–400 万和 400–600 万是主力段。<br>这些数字都是后端分组聚合实时算的，前端只做渲染。',
+      chips: ['推荐算法怎么算','毕设最难的地方']
+    },
+    {
+      id: 'hard',
+      tags: ['难点','最难','最难的地方','最大的困难','困难','坑','问题在哪','踩','挑战','难点是什么','难点在哪'],
+      a: '最难的是<b>「同一套房」的一致性</b>：卖家填的楼层、面积、装修口径各不一样，买家一端就没法比。最后是先把字段标准化（枚举值 + 必填校验），审核环节再兜一层，房源才真正可比。<br>第二个坑是推荐的时间衰减——一开始忘了按天归一，放几天数据分数就爆了，后来统一用「行为时间差 / 半衰期」做指数衰减才稳。',
+      chips: ['推荐算法怎么算','这套系统怎么部署']
+    },
+    {
+      id: 'deploy',
+      tags: ['部署','上线','服务器','nginx','怎么跑','公网'],
+      a: '毕设本体是本地跑：MySQL 起库 → <code>node app.js</code> 起后端 → 微信开发者工具编译小程序连本地或内网 IP 调试。真要上线就是：云服务器装 Node 和 MySQL → PM2 常驻 → Nginx 反代 + HTTPS → 小程序后台配合法域名。<br>而现在你看到的这个个人网站是纯静态单页，直接托管在公网，打开链接就能看，不需要服务器。',
+      chips: ['这个网站怎么做的','你会什么技术']
+    },
+    {
+      id: 'site',
+      tags: ['网站','这个网站','怎么做','搭建','html','前端','静态'],
+      a: '这个站是<b>单个 HTML 文件</b>：样式、脚本全内联，不依赖任何框架和构建工具。视频和封面托管在对象存储上，通过 src 直接播放；助手是这个文件里的一段原生 JavaScript，靠关键词打分在本地知识库里找答案，所以你随便点、随便问都不会卡。',
+      chips: ['助手是真模型吗','你会什么技术']
+    },
+    {
+      id: 'tree',
+      tags: ['圣诞树','粒子树','彩蛋','圣诞星辰','发光的树','3d树','代码树'],
+      a: '《圣诞结》后面藏着一个彩蛋：一棵纯代码渲染的 <b>3D 粒子圣诞树</b>，几千颗粒子加彩灯、飘雪和代码浮层，全部实时计算。<br>进去先点画面中间那句「点击开启声画演出」才会开始；可以切<b>粉色浪漫 / 极光冰雪</b>两套配色，改收件人和祝福语、上传自己的配乐，还有纯净录屏模式。',
+      chips: ['音乐视频怎么做的','这个网站怎么做的'],
+      go: { label: '去看这棵树', href: '#tree' }
+    },
+    {
+      id: 'bot',
+      tags: ['助手','机器人','ai','模型','大模型','聊天','真假','谁在回答'],
+      a: '它不是接的大模型，是<b>本地规则版</b>：我给它写了一份站点知识库，每个问题按关键词匹配打分取最高分那条，还带一点话题延续（比如刚聊完推荐，接着问「为什么不用协同过滤」它能接上）。<br>这样做的好处是不花钱、不联网、打开秒回；要换成真模型，得给它加一个后端接口来代理 API Key。',
+      chips: ['这个网站怎么做的','你都会什么']
+    },
+    {
+      id: 'contact',
+      tags: ['联系','邮箱','微信','电话','合作','怎么找你','招聘'],
+      a: '站点里暂时没挂联系方式（正在补）。如果你想聊毕设、视频或者实习机会，可以先用这个助手问细节，我会把能公开的信息都写在站内。<br>更正式的对接，等联系方式补上后直接发邮件就行 🙂',
+      chips: ['毕设是什么','你都会什么']
+    },
+    {
+      id: 'thanks',
+      tags: ['谢谢','感谢','好的','ok','收到','厉害','牛'],
+      a: '不客气～还想了解哪块？毕设的技术细节、视频的制作流程，或者这个网站本身怎么搭的，都可以继续问。',
+      chips: ['毕设最难的地方','音乐视频怎么做的']
+    }
+  ];
+
+  /* ---------- 兜底回答 ---------- */
+  const FALLBACK = {
+    a: '这个问题我暂时没有现成答案（我的知识库只覆盖这个站点的内容）。<br>换个方向试试？这几个我一定答得上来：',
+    chips: ['房雷达是什么','推荐算法怎么算','音乐视频怎么做的','你会什么技术']
+  };
+
+  /* ---------- 常驻快捷问题 ---------- */
+  const DEFAULT_CHIPS = ['房雷达是什么','推荐算法怎么算','音乐视频怎么做的','你会什么技术'];
+
+  const $chat = document.getElementById('chat');
+  const $quick = document.getElementById('quick');
+  const $input = document.getElementById('botInput');
+  const $panel = document.getElementById('botPanel');
+  const $fab = document.getElementById('botFab');
+
+  let started = false;
+  let lastTopic = null;   // 话题延续用
+  let busy = false;
+
+  /* 朴素分词：中文按 2-4 字滑窗 + 英文单词，用于打分 */
+  function tokensOf(text) {
+    const t = (text || '').toLowerCase().replace(/[\s,，。.?？!！、；;:：'"“”‘’()（）\[\]]/g, '');
+    const out = new Set();
+    for (let n = 2; n <= 4; n++) {
+      for (let i = 0; i + n <= t.length; i++) out.add(t.slice(i, i + n));
+    }
+    (text.toLowerCase().match(/[a-z]{2,}/g) || []).forEach(w => out.add(w));
+    return out;
+  }
+
+  function score(kbItem, raw) {
+    const q = raw.toLowerCase();
+    let s = 0;
+    kbItem.tags.forEach(tag => {
+      const t = tag.toLowerCase();
+      if (q.includes(t)) s += t.length >= 3 ? 14 : 9;      // 长词更可信
+    });
+    // 滑窗兜底，避免「毕设的难点」这种带助词的说法匹配不到
+    const qt = tokensOf(raw);
+    kbItem.tags.forEach(tag => {
+      const tt = tokensOf(tag);
+      let hit = 0;
+      tt.forEach(x => { if (qt.has(x)) hit++; });
+      if (hit && tt.size) s += (hit / tt.size) * 4;
+    });
+    return s;
+  }
+
+  function pick(raw) {
+    let best = null, bestS = 0;
+    KB.forEach(item => {
+      const s = score(item, raw);
+      if (s > bestS) { bestS = s; best = item; }
+    });
+    if (best && bestS >= 8) return best;
+    // 话题延续：只在明显的追问句式上接上一轮的答案，避免乱答
+    const CUE = /^(那|还有|所以|具体|详细|展开|继续|再来|它|这个|为什么|咋|怎么才能)|(呢|吗|了|然后)$/;
+    if (lastTopic && raw.trim().length <= 14 && bestS < 8 && CUE.test(raw.trim())) {
+      const prev = KB.find(k => k.id === lastTopic);
+      if (prev) return prev;
+    }
+    return null;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function el(tag, cls, html) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function scrollDown() {
+    $chat.scrollTop = $chat.scrollHeight;
+  }
+
+  function addMsg(who, html, go) {
+    const m = el('div', 'msg ' + who, html);
+    if (go) {
+      const a = el('div', 'go', '↳ ' + go.label);
+      a.onclick = () => {
+        document.querySelector(go.href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      m.appendChild(a);
+    }
+    $chat.appendChild(m);
+    scrollDown();
+    return m;
+  }
+
+  function setChips(list) {
+    $quick.innerHTML = '';
+    (list && list.length ? list : DEFAULT_CHIPS).forEach(q => {
+      const b = el('button', null, q);
+      b.onclick = () => ask(q);
+      $quick.appendChild(b);
+    });
+  }
+
+  function typing() {
+    const t = el('div', 'msg bot typing', '<i></i><i></i><i></i>');
+    $chat.appendChild(t);
+    scrollDown();
+    return t;
+  }
+
+  /* ---------- 主流程 ---------- */
+  function ask(text, silentUser) {
+    if (busy || !text || !text.trim()) return;
+    const q = text.trim();
+    open();
+    if (!silentUser) addMsg('me', escapeHtml(q));
+    busy = true;
+
+    const wait = 340 + Math.min(620, q.length * 26);
+    const t = typing();
+
+    setTimeout(() => {
+      t.remove();
+      const hit = pick(q);
+      if (hit) {
+        lastTopic = hit.id;
+        addMsg('bot', hit.a, hit.go);
+        setChips(hit.chips);
+      } else {
+        lastTopic = null;
+        addMsg('bot', FALLBACK.a);
+        setChips(FALLBACK.chips);
+      }
+      busy = false;
+      $input.value = '';
+    }, wait);
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  /* ---------- 开关 ---------- */
+  function open() {
+    $panel.classList.add('open');
+    if (!started) {
+      started = true;
+      addMsg('bot',
+        '你好，我是这个站点的助手 👋<br>这里有两支视频、一个毕业设计，和关于李同学的技术履历。<br>想先看哪一块？');
+      setChips(DEFAULT_CHIPS);
+    }
+    setTimeout(() => $input.focus({ preventScroll: true }), 260);
+  }
+  function close() { $panel.classList.remove('open'); }
+  function toggle() { $panel.classList.contains('open') ? close() : open(); }
+
+  /* 回车发送 */
+  $input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); send(); }
+  });
+  function send() {
+    const v = $input.value.trim();
+    if (!v) return;
+    ask(v);
+  }
+
+  /* 支持在页面里用 ?q=xxx 直接打开并提问 */
+  const preset = new URLSearchParams(location.search).get('q');
+  if (preset) { setTimeout(() => ask(preset), 600); }
+
+  setChips(DEFAULT_CHIPS);
+  return { open, close, toggle, send, ask };
+})();
+
+/* ============================================================
+   滚动出现 + 导航高亮
+   ============================================================ */
+(function () {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(i => i.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -60px' });
+  items.forEach(i => io.observe(i));
+})();
+
+(function () {
+  const links = [...document.querySelectorAll('#navLinks a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { threshold: .25, rootMargin: '-20% 0px -50%' });
+  secs.forEach(s => spy.observe(s));
+})();
+</script>
+</body>
+</html>
